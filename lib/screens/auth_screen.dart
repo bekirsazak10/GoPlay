@@ -54,6 +54,17 @@ class _AuthScreenState extends State<AuthScreen> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
 
+    // Normalize the display name before passing it to the future auth service.
+    if (!_isLogin) {
+      final normalizedName = _nameController.text
+          .trim()
+          .replaceAll(RegExp(r'\s+'), ' ');
+      _nameController.value = TextEditingValue(
+        text: normalizedName,
+        selection: TextSelection.collapsed(offset: normalizedName.length),
+      );
+    }
+
     // Keep the value sent to the future authentication service normalized.
     final normalizedEmail = _emailController.text.trim();
     _emailController.value = TextEditingValue(
