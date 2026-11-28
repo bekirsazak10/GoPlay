@@ -140,6 +140,32 @@ void main() {
       );
     });
 
+    testWidgets('registration normalizes full name whitespace before submit',
+        (tester) async {
+      await openRegistration(tester);
+      await fillRegistration(tester, name: '  Bekir    Sazak  ');
+
+      final checkbox = find.byType(Checkbox);
+      await tester.ensureVisible(checkbox);
+      await tester.tap(checkbox);
+      await tester.pumpAndSettle();
+
+      final submitButton = find.text('HESAP OLUŞTUR');
+      await tester.ensureVisible(submitButton);
+      await tester.tap(submitButton);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<TextFormField>(find.byType(TextFormField).first)
+            .controller!.text,
+        'Bekir Sazak',
+      );
+      expect(
+        find.text('Form hazır. Kayıt servisi henüz bağlanmadı.'),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('login submits when the keyboard Done action is pressed',
         (tester) async {
       await openScreen(tester);
