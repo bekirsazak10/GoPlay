@@ -582,6 +582,13 @@ void main() {
       await tester.ensureVisible(checkbox);
       await tester.tap(checkbox);
       await tester.pumpAndSettle();
+
+      expect(
+        find.text('Devam etmek için koşulları kabul edin.'),
+        findsNothing,
+        reason: 'Koşullar kabul edilince doğrulama hatası hemen kalkmalı.',
+      );
+
       await tester.ensureVisible(submitButton);
       await tester.tap(submitButton);
       await tester.pumpAndSettle();

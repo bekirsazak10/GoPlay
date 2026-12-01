@@ -448,6 +448,8 @@ class _AuthScreenState extends State<AuthScreen> {
                                   }
                                   return null;
                                 },
+                                autovalidateMode:
+                                    AutovalidateMode.onUserInteraction,
                                 builder: (field) {
                                   final accepted = field.value ?? false;
                                   return Column(
