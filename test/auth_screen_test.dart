@@ -64,6 +64,30 @@ void main() {
       expect(find.text('Şifre en az 6 karakter olmalı.'), findsOneWidget);
     });
 
+    testWidgets('login clears email errors while correcting after submit',
+        (tester) async {
+      await openScreen(tester);
+
+      final fields = find.byType(TextFormField);
+      final emailField = fields.at(0);
+      await tester.enterText(emailField, 'bekir@@example.com');
+      await tester.enterText(fields.at(1), '123456');
+      await tester.tap(find.text('GİRİŞ YAP'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Geçerli bir e-posta adresi girin.'), findsOneWidget);
+
+      await tester.enterText(emailField, 'bekir@example.com');
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Geçerli bir e-posta adresi girin.'),
+        findsNothing,
+        reason: 'E-posta düzeltildiğinde hata yeniden göndermeden kalkmalı.',
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('login rejects malformed email addresses', (tester) async {
       await openScreen(tester);
 
