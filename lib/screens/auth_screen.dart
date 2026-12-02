@@ -40,6 +40,7 @@ class _AuthScreenState extends State<AuthScreen> {
   bool _isLogin = true;
   bool _hidePassword = true;
   bool _hideConfirmPassword = true;
+  bool _hasAttemptedSubmit = false;
 
   @override
   void dispose() {
@@ -52,6 +53,9 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   void _submit() {
+    if (!_hasAttemptedSubmit) {
+      setState(() => _hasAttemptedSubmit = true);
+    }
     if (!_formKey.currentState!.validate()) return;
 
     // Normalize the display name before passing it to the future auth service.
@@ -294,6 +298,9 @@ class _AuthScreenState extends State<AuthScreen> {
                     AutofillGroup(
                       child: Form(
                         key: _formKey,
+                        autovalidateMode: _hasAttemptedSubmit
+                            ? AutovalidateMode.onUserInteraction
+                            : AutovalidateMode.disabled,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
@@ -729,6 +736,7 @@ class _AuthScreenState extends State<AuthScreen> {
               _confirmPasswordController.clear();
               setState(() {
                 _isLogin = loginMode;
+                _hasAttemptedSubmit = false;
                 _hidePassword = true;
                 _hideConfirmPassword = true;
                 _formKey.currentState?.reset();
