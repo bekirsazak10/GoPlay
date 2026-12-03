@@ -588,6 +588,38 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('registration accepts plus-addressing and subdomains',
+        (tester) async {
+      await openRegistration(tester);
+      await fillRegistration(tester);
+
+      final fields = find.byType(TextFormField);
+      await tester.enterText(
+        fields.at(1),
+        '  bekir.sazak+goplay@mail.example.com  ',
+      );
+
+      final checkbox = find.byType(Checkbox);
+      await tester.ensureVisible(checkbox);
+      await tester.tap(checkbox);
+      await tester.pumpAndSettle();
+
+      final submitButton = find.text('HESAP OLUŞTUR');
+      await tester.ensureVisible(submitButton);
+      await tester.tap(submitButton);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<TextFormField>(fields.at(1)).controller!.text,
+        'bekir.sazak+goplay@mail.example.com',
+      );
+      expect(
+        find.text('Form hazır. Kayıt servisi henüz bağlanmadı.'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('registration requires terms acceptance', (tester) async {
       await openRegistration(tester);
       await fillRegistration(tester);
