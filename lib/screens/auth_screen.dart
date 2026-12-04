@@ -131,6 +131,7 @@ class _AuthScreenState extends State<AuthScreen> {
                 autofocus: true,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.done,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 autocorrect: false,
                 enableSuggestions: false,
                 style: const TextStyle(
