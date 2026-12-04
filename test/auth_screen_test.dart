@@ -654,5 +654,28 @@ void main() {
         findsOneWidget,
       );
     });
+    testWidgets('password reset clears email error while correcting',
+        (tester) async {
+      await openScreen(tester);
+      await tester.tap(find.text('Şifremi unuttum'));
+      await tester.pumpAndSettle();
+
+      final resetField = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextFormField),
+      );
+      await tester.enterText(resetField, 'bekir@@example.com');
+      await tester.tap(find.text('DEVAM ET'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Geçerli bir e-posta adresi girin.'), findsOneWidget);
+
+      await tester.enterText(resetField, 'bekir@example.com');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Geçerli bir e-posta adresi girin.'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
   });
 }
