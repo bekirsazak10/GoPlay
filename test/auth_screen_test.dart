@@ -677,5 +677,31 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('password reset trims email before handing it to the form',
+        (tester) async {
+      await openScreen(tester);
+      await tester.tap(find.text('Şifremi unuttum'));
+      await tester.pumpAndSettle();
+
+      final resetField = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextFormField),
+      );
+      await tester.enterText(resetField, '  bekir@example.com  ');
+      await tester.tap(find.text('DEVAM ET'));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<TextFormField>(find.byType(TextFormField).first)
+            .controller!.text,
+        'bekir@example.com',
+      );
+      expect(
+        find.text('Şifre sıfırlama servisi henüz bağlanmadı.'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
   });
 }
