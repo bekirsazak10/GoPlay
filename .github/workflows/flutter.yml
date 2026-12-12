@@ -27,3 +27,9 @@ jobs:
 
       - name: Run widget tests
         run: flutter test
+
+      - name: Generate Android platform files
+        run: flutter create --platforms=android .
+
+      - name: Build Android debug APK
+        run: flutter build apk --debug
