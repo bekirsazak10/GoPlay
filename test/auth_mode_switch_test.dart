@@ -20,7 +20,11 @@ void main() {
     await tester.enterText(fields.at(0), 'bekir@example.com');
     await tester.enterText(fields.at(1), 'Secret123!');
 
-    await tester.tap(find.text('Kayıt ol'));
+    await tester.testTextInput.hide();
+    await tester.pumpAndSettle();
+    final registrationTab = find.bySemanticsLabel('Kayıt ol');
+    await tester.ensureVisible(registrationTab);
+    await tester.tap(registrationTab);
     await tester.pumpAndSettle();
 
     fields = find.byType(TextFormField);
@@ -33,7 +37,11 @@ void main() {
       isEmpty,
     );
 
-    await tester.tap(find.text('Giriş yap'));
+    await tester.testTextInput.hide();
+    await tester.pumpAndSettle();
+    final loginTab = find.bySemanticsLabel('Giriş yap');
+    await tester.ensureVisible(loginTab);
+    await tester.tap(loginTab);
     await tester.pumpAndSettle();
 
     fields = find.byType(TextFormField);
