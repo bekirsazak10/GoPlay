@@ -23,7 +23,7 @@ void main() {
     await tester.testTextInput.hide();
     await tester.pumpAndSettle();
     final registrationTab = find.bySemanticsLabel('Kayıt ol');
-    await tester.ensureVisible(registrationTab);
+    tester.ensureVisible(registrationTab);
     await tester.tap(registrationTab);
     await tester.pumpAndSettle();
 
@@ -40,7 +40,7 @@ void main() {
     await tester.testTextInput.hide();
     await tester.pumpAndSettle();
     final loginTab = find.bySemanticsLabel('Giriş yap');
-    await tester.ensureVisible(loginTab);
+    tester.ensureVisible(loginTab);
     await tester.tap(loginTab);
     await tester.pumpAndSettle();
 
