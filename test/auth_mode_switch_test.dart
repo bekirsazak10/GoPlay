@@ -20,7 +20,7 @@ void main() {
     await tester.enterText(fields.at(0), 'bekir@example.com');
     await tester.enterText(fields.at(1), 'Secret123!');
 
-    await tester.testTextInput.hide();
+    tester.testTextInput.hide();
     await tester.pumpAndSettle();
     final registrationTab = find.bySemanticsLabel('Kayıt ol');
     tester.ensureVisible(registrationTab);
@@ -37,7 +37,7 @@ void main() {
       isEmpty,
     );
 
-    await tester.testTextInput.hide();
+    tester.testTextInput.hide();
     await tester.pumpAndSettle();
     final loginTab = find.bySemanticsLabel('Giriş yap');
     tester.ensureVisible(loginTab);
