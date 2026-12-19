@@ -740,7 +740,8 @@ class _AuthScreenState extends State<AuthScreen> {
                 _hasAttemptedSubmit = false;
                 _hidePassword = true;
                 _hideConfirmPassword = true;
-                _formKey.currentState?.reset();
+                // Keep non-secret fields (especially email) when switching modes.
+                // Password controllers are cleared above; validation state is reset here.
               });
             }
           },
