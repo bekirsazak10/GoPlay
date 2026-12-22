@@ -388,7 +388,8 @@ void main() {
       fields = find.byType(TextFormField);
       expect(
         textFieldFor(tester, fields.at(0)).controller!.text,
-        isEmpty,
+        'bekir@example.com',
+        reason: 'Mod değiştirirken e-posta korunmalı.',
       );
       expect(textFieldFor(tester, fields.at(1)).controller!.text, isEmpty);
 
