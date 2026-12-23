@@ -37,3 +37,34 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 }
+
+
+  testWidgets('password reset rejects an invalid email without closing',
+      (tester) async {
+    tester.view.physicalSize = const Size(900, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AuthScreen(brandName: 'GoPlay'),
+      ),
+    );
+
+    await tester.tap(find.text('Şifremi unuttum'));
+    await tester.pumpAndSettle();
+
+    final resetField = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(TextFormField),
+    );
+    await tester.enterText(resetField, 'gecersiz-adres');
+    await tester.tap(find.text('DEVAM ET'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.text('Geçerli bir e-posta adresi girin.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}
