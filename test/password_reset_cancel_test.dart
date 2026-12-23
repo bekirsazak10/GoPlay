@@ -36,8 +36,6 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
-}
-
 
   testWidgets('password reset rejects an invalid email without closing',
       (tester) async {
